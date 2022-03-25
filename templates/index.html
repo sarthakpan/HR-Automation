@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HR Automation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to top, #4f6072, #8699aa);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .upload {
+            position: relative;
+            width: 400px;
+            min-height: 550px;
+            box-sizing: border-box;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            padding-bottom: 20px;
+            background: #fff;
+            -webkit-animation: fadeup 0.5s 0.5s ease both;
+            animation: fadeup 0.5s 0.5s ease both;
+            transform: translateY(20px);
+            margin: 20px;
+        }
+
+        .upload .upload-files header {
+            background: #4db6ac;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            text-align: center;
+            height: 200px;
+        }
+
+        .upload .upload-files header p {
+            color: #fff;
+            font-size: 40px;
+            margin: 0;
+            padding: 25px 0;
+        }
+
+        .upload .upload-files header p i {
+            transform: translateY(20px);
+            opacity: 0;
+            font-size: 30px;
+            -webkit-animation: fadeup 0.5s 1s ease both;
+            animation: fadeup 0.5s 1s ease both;
+        }
+
+        .upload .upload-files header p .up {
+            font-weight: bold;
+            transform: translateX(-20px);
+            display: inline-block;
+            opacity: 0;
+            -webkit-animation: faderight 0.5s 1.5s ease both;
+            animation: faderight 0.5s 1.5s ease both;
+        }
+
+        .upload .upload-files header p .load {
+            display: inline-block;
+            font-weight: 100;
+            margin-left: -8px;
+            transform: translateX(-20px);
+            opacity: 0;
+            -webkit-animation: faderight 1s 1.5s ease both;
+            animation: faderight 1s 1.5s ease both;
+        }
+
+        .upload .upload-files .body {
+            text-align: center;
+            padding: 25px 0;
+            padding-bottom: 30px;
+        }
+
+        .upload .upload-files .body i {
+            font-size: 65px;
+            color: lightgray;
+        }
+
+        .upload .upload-files .body p {
+            font-size: 14px;
+            padding-top: 15px;
+            line-height: 1.4;
+        }
+
+        .upload .upload-files .body p b,
+        .upload .upload-files .body p a {
+            color: #4db6ac;
+        }
+
+        .upload .upload-files .body.active {
+            border: dashed 2px #4db6ac;
+        }
+
+        .upload .upload-files .body.active i {
+            box-shadow: 0 0 0 -3px #fff, 0 0 0 lightgray, 0 0 0 -3px #fff, 0 0 0 lightgray;
+            -webkit-animation: file 0.5s ease both;
+            animation: file 0.5s ease both;
+        }
+
+        @-webkit-keyframes file {
+            50% {
+                box-shadow: -8px 8px 0 -3px #fff, -8px 8px 0 lightgray, -8px 8px 0 -3px #fff, -8px 8px 0 lightgray;
+            }
+
+            75%,
+            100% {
+                box-shadow: -8px 8px 0 -3px #fff, -8px 8px 0 lightgray, -16px 16px 0 -3px #fff, -16px 16px 0 lightgray;
+            }
+        }
+
+        @keyframes file {
+            50% {
+                box-shadow: -8px 8px 0 -3px #fff, -8px 8px 0 lightgray, -8px 8px 0 -3px #fff, -8px 8px 0 lightgray;
+            }
+
+            75%,
+            100% {
+                box-shadow: -8px 8px 0 -3px #fff, -8px 8px 0 lightgray, -16px 16px 0 -3px #fff, -16px 16px 0 lightgray;
+            }
+        }
+
+        .upload .upload-files .body.active .pointer-none {
+            pointer-events: none;
+        }
+
+        .upload .upload-files footer {
+            width: 100%;
+            margin: 0 auto;
+            height: 0;
+            align-items: center;
+            align-content: center;
+            align-self: center;
+        }
+
+        .upload .upload-files footer .divider {
+            margin: 0 auto;
+            width: 0;
+            border-top: solid 4px #46aba1;
+            text-align: center;
+            overflow: hidden;
+            transition: width 0.5s ease;
+        }
+
+        .upload .upload-files footer .divider span {
+            display: inline-block;
+            transform: translateY(-25px);
+            font-size: 12px;
+            padding-top: 8px;
+        }
+
+        .upload .upload-files footer.hasFiles {
+            height: auto;
+        }
+
+        .upload .upload-files footer.hasFiles .divider {
+            width: 100%;
+        }
+
+        .upload .upload-files footer.hasFiles .divider span {
+            transform: translateY(0);
+            transition: transform 0.5s 0.5s ease;
+        }
+
+        .upload .upload-files footer .list-files {
+            width: 320px;
+            margin: 0 auto;
+            margin-top: 15px;
+            padding-left: 5px;
+            text-align: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            max-height: 210px;
+        }
+
+        .upload .upload-files footer .list-files::-webkit-scrollbar-track {
+            background-color: rgba(211, 211, 211, 0.25);
+        }
+
+        .upload .upload-files footer .list-files::-webkit-scrollbar {
+            width: 4px;
+            background-color: rgba(211, 211, 211, 0.25);
+        }
+
+        .upload .upload-files footer .list-files::-webkit-scrollbar-thumb {
+            background-color: rgba(77, 182, 172, 0.5);
+        }
+
+        .upload .upload-files footer .list-files .file {
+            width: 300px;
+            min-height: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0;
+            -webkit-animation: fade 0.35s ease both;
+            animation: fade 0.35s ease both;
+        }
+
+        .upload .upload-files footer .list-files .file .name {
+            font-size: 12px;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            width: 80px;
+            text-align: left;
+        }
+
+        .upload .upload-files footer .list-files .file .progress {
+            width: 175px;
+            height: 5px;
+            border: solid 1px lightgray;
+            border-radius: 2px;
+            background: linear-gradient(to left, rgba(77, 182, 172, 0.2), rgba(77, 182, 172, 0.8)) no-repeat;
+            background-size: 100% 100%;
+        }
+
+        .upload .upload-files footer .list-files .file .progress.active {
+            -webkit-animation: progress 30s linear;
+            animation: progress 30s linear;
+        }
+
+        @-webkit-keyframes progress {
+            from {
+                background-size: 0 100%;
+            }
+
+            to {
+                background-size: 100% 100%;
+            }
+        }
+
+        @keyframes progress {
+            from {
+                background-size: 0 100%;
+            }
+
+            to {
+                background-size: 100% 100%;
+            }
+        }
+
+        .upload .upload-files footer .list-files .file .done {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            background: #4db6ac;
+            border-radius: 50%;
+            margin-left: -10px;
+            transform: scale(0);
+            position: relative;
+        }
+
+        .upload .upload-files footer .list-files .file .done:before {
+            content: 'View';
+            position: absolute;
+            top: 0;
+            left: -5px;
+            font-size: 24px;
+            opacity: 0;
+        }
+
+        .upload .upload-files footer .list-files .file .done:hover:before {
+            transition: all 0.25s ease;
+            top: -30px;
+            opacity: 1;
+        }
+
+        .upload .upload-files footer .list-files .file .done.anim {
+            -webkit-animation: done1 0.5s ease forwards;
+            animation: done1 0.5s ease forwards;
+        }
+
+        .upload .upload-files footer .list-files .file .done.anim #path {
+            -webkit-animation: done2 2.5s 0.5s ease forwards;
+            animation: done2 2.5s 0.5s ease forwards;
+        }
+
+        .upload .upload-files footer .list-files .file .done #path {
+            stroke-dashoffset: 7387.5942382813;
+            stroke-dasharray: 7387.5942382813 7387.5942382813;
+            stroke: #fff;
+            fill: transparent;
+            stroke-width: 50px;
+        }
+
+        @-webkit-keyframes done2 {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes done2 {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @-webkit-keyframes done1 {
+            50% {
+                transform: scale(0.5);
+                opacity: 1;
+            }
+
+            80% {
+                transform: scale(0.25);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0.5);
+                opacity: 1;
+            }
+        }
+
+        @keyframes done1 {
+            50% {
+                transform: scale(0.5);
+                opacity: 1;
+            }
+
+            80% {
+                transform: scale(0.25);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0.5);
+                opacity: 1;
+            }
+        }
+
+        .modal {
+            display: none;
+            /* Hidden by default */
+            position: fixed;
+            /* Stay in place */
+            z-index: 1;
+            /* Sit on top */
+            padding-top: 100px;
+            /* Location of the box */
+            left: 0;
+            top: 0;
+            width: 100%;
+            /* Full width */
+            height: 100%;
+            /* Full height */
+            overflow: auto;
+            /* Enable scroll if needed */
+            background-color: rgb(0, 0, 0);
+            /* Fallback color */
+            background-color: rgba(0, 0, 0, 0.4);
+            /* Black w/ opacity */
+        }
+
+        /* Modal Content */
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 50%;
+        }
+
+        /* The Close Button */
+        .close {
+            color: #aaaaaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .importar {
+            outline: none;
+            position: absolute;
+            /* left: 0; */
+            /* right: 10; */
+            bottom: 30px;
+            margin: auto;
+            border: solid 1px #4db6ac;
+            color: #4db6ac;
+            background: transparent;
+            padding: 8px 15px;
+            font-size: 18px;
+            border-radius: 4px;
+            /* font-family: Roboto; */
+            line-height: 1;
+            cursor: pointer;
+            transform: translateY(15px);
+            margin-left: calc(50% - 40px);
+        }
+
+        .importar.active {
+            transition: transform 0.5s 1.5s ease, opacity 0.5s 1.5s ease, background;
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .importar:hover {
+            background: #4db6ac;
+            color: #fff;
+        }
+
+        @-webkit-keyframes fadeup {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeup {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @-webkit-keyframes faderight {
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes faderight {
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @-webkit-keyframes fade {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fade {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .upload {
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        .alert {
+            padding: 10px;
+            background-color: #1fb842;
+            color: white;
+            position: fixed;
+            top: 10px;
+            /* height: 30px; */
+            /* left: 0px; */
+            /* width: 150px; */
+            z-index: 999;
+            border-radius: 50px
+        }
+
+        .closebtn {
+            margin-left: 15px;
+            color: white;
+            font-weight: bold;
+            float: right;
+            /* font-size: 22px; */
+            /* line-height: 20px; */
+            cursor: pointer;
+            transition: 0.3s;
+            /* z-index: 999; */
+        }
+
+        .closebtn:hover {
+            color: black;
+        }
+
+        .info {
+            font-size: 13px;
+            border-width: 2px;
+            border-color: #4db6ac;
+            border-style: solid;
+            border-radius: 10px;
+            margin: 0px 20px 0px 20px;
+            padding: 3px;
+        }
+
+        .ChkBox input[type='checkbox'] {
+            display: none;
+        }
+
+        .ChkBox input[type='checkbox']+label:before {
+            font-family: 'Font Awesome 5 Free';
+            content: "\f111";
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-right: 5px;
+            color: #4db6ac;
+        }
+
+        .ChkBox input[type='checkbox']:checked+label:before {
+            font-family: 'Font Awesome 5 Free';
+            content: "\f058";
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #46aba1;
+
+        }
+    </style>
+</head>
+
+<body>
+    <!-- {% for message in get_flashed_messages() %}
+    <div class="alert">
+        <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+        <strong>Success!</strong> {{ message }}
+    </div>
+    {% endfor %} -->
+    <div class="upload">
+        <!-- Value is: {{ value }} -->
+        <div class="upload-files">
+
+            <header>
+                <p>
+                    <i class="fa fa-cloud-upload" aria-hidden="true"></i>
+                    <span class="up">Step 1: </span>
+                    <span class="load">Input Consolidation</span>
+                </p>
+            </header>
+            <form method="post" action="/upload1" enctype="multipart/form-data">
+                <div class="body">
+                    <!-- <i class="fa fa-file-text-o pointer-none" aria-hidden="true"></i> -->
+                    <div class="info">Upload single or multiple in excel file format collected from emails.</div>
+                    <!-- <p class="pointer-none">
+                        <a href="#">Select</a> file(s) to upload
+                    </p> -->
+                    <div class="mx-5 py-5">
+                        <input class="form-control" type="file" name="files[]" multiple="true" autocomplete="off"
+                            required accept=".xls,.xlsx" />
+                    </div>
+                    <!-- <div style="display:block;padding-top: 10px;"><input type="checkbox" name="checked" id="checkbox">
+                        <label style="font-size: 14px;" for="checkbox">Include no response entries</label>
+                    </div> -->
+                </div>
+                <footer>
+                    <button class="importar" type="submit">Upload</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+    <div class="upload">
+        <div class="upload-files">
+            <header>
+                <p>
+                    <i class="fa fa-cloud-upload" aria-hidden="true"></i>
+                    <span class="up">Step 2: </span></br>
+                    <span class="load">Due Diligence</span>
+                </p>
+            </header>
+            <form method="post" action="/upload2" enctype="multipart/form-data">
+                <div class="body" id="drop">
+                    <!-- <i class="fa fa-file-text-o pointer-none" aria-hidden="true"></i> -->
+                    <div class="info">Upload single or multiple in excel file format by updating the <strong>Ready for
+                            Interview?</strong> column from last step.</div>
+                    <!-- <p class="pointer-none">
+                        <a href="#">Select</a> file(s) to upload
+                    </p> -->
+                    <div class="mx-5 py-5">
+                        <input class="form-control" type="file" name="files[]" multiple="true" autocomplete="off"
+                            required accept=".xls,.xlsx" />
+                    </div>
+                </div>
+                <footer>
+                    <!-- <div class="divider">
+                        <span>
+                            <AR>FILES</AR>
+                        </span>
+                    </div>
+                    <div class="list-files">
+                    </div> -->
+                    <button class="importar" type="submit">Upload</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+    <!-- The Modal -->
+    <div id="myModal" class="modal">
+
+        <!-- Modal content -->
+
+        <div class="modal-content">
+            <div class="float-end"><span class="close">&times;</span></div>
+            <h1>Info</h1>
+            <p>Download the template and fill up to upload manually Consolidated data</p>
+            <a href="{{ url_for('.getTemplate') }}" class="btn btn-info">Download</a>
+        </div>
+
+    </div>
+    <div class="upload">
+        <div class="upload-files">
+
+            <header>
+                <p>
+                    <i class="fa fa-cloud-upload" aria-hidden="true"></i>
+                    <span class="up">Step 3: </span>
+                    <span class="load">Feedback Consolidation</span>
+                </p>
+            </header>
+            <form method="post" action="/upload3" enctype="multipart/form-data">
+                <div class="body" id="drop">
+                    <div class="info">Upload single or multiple in excel file format by updating the
+                        <strong>Selected?</strong> and <strong>Detailed Interview Feedback</strong>
+                        column from last step.
+                    </div>
+                    <input class="btn btn-outline-dark" style="padding: 2px;margin-top: 5px;font-size: 13px;"
+                        type="button" id="myBtn" value="Want to manually add data?" />
+
+
+                    <!-- <i class="fa fa-file-text-o pointer-none" aria-hidden="true"></i> -->
+                    <!-- <p class="pointer-none">
+                        <a href="#">Select</a> file(s) to upload
+                    </p> -->
+                    <div class="mx-5 py-3">
+                        <input class="form-control" type="file" name="files[]" multiple="true" autocomplete="off"
+                            required accept=".xls,.xlsx" />
+                    </div>
+                    <div class="ChkBox" style="display:block;padding-top: 10px;"><input type="checkbox" name="checked"
+                            id="checkbox">
+                        <label style="font-size: 14px;" for="checkbox">Include not selected candidates?</label>
+                    </div>
+                </div>
+                <footer>
+                    <!-- <div class="divider">
+                        <span>
+                            <AR>FILES</AR>
+                        </span>
+                    </div>
+                    <div class="list-files">
+                    </div> -->
+                    <button class="importar" type="submit">Upload</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+    <!-- <h2>Select file(s) to upload</h2>
+<p>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+<ul class=flashes>
+    {% for message in messages %}
+    <li>{{ message }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endwith %}
+</p>
+<form method="post" action="/" enctype="multipart/form-data">
+    <dl>
+        <p>
+            <input type="file" name="files[]" multiple="true" autocomplete="off" required>
+        </p>
+    </dl>
+    <p>
+        <input type="submit" value="Upload">
+    </p>
+</form> -->
+
+    <script>
+        //     //DOM
+        //     const $ = document.querySelector.bind(document);
+
+        //     //APP
+        //     let App = {};
+        //     App.init = (function () {
+        //         //Init
+        //         function handleFileSelect(evt) {
+        //             const files = evt.target.files; // FileList object
+
+        //             //files template
+        //             let template = `${Object.keys(files)
+        //                 .map(
+        //                     (file) => `<div class="file file--${file}">
+        //  <div class="name"><span>${files[file].name}</span></div>
+        //  <div class="progress active"></div>
+        //  <div class="done">
+        // <a href="" target="_blank">
+        //   <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" viewBox="0 0 1000 1000">
+        // 	<g><path id="path" d="M500,10C229.4,10,10,229.4,10,500c0,270.6,219.4,490,490,490c270.6,0,490-219.4,490-490C990,229.4,770.6,10,500,10z M500,967.7C241.7,967.7,32.3,758.3,32.3,500C32.3,241.7,241.7,32.3,500,32.3c258.3,0,467.7,209.4,467.7,467.7C967.7,758.3,758.3,967.7,500,967.7z M748.4,325L448,623.1L301.6,477.9c-4.4-4.3-11.4-4.3-15.8,0c-4.4,4.3-4.4,11.3,0,15.6l151.2,150c0.5,1.3,1.4,2.6,2.5,3.7c4.4,4.3,11.4,4.3,15.8,0l308.9-306.5c4.4-4.3,4.4-11.3,0-15.6C759.8,320.7,752.7,320.7,748.4,325z"</g>
+        // 	</svg>
+        // 					</a>
+        //  </div>
+        // </div>`
+        //                 )
+        //                 .join('')}`;
+
+        //             $('#drop').classList.add('hidden');
+        //             $('footer').classList.add('hasFiles');
+        //             $('.importar').classList.add('active');
+        //             setTimeout(() => {
+        //                 $('.list-files').innerHTML = template;
+        //             }, 1000);
+
+        //             Object.keys(files).forEach((file) => {
+        //                 let load = 2000 + file * 2000; // fake load
+        //                 setTimeout(() => {
+        //                     $(`.file--${file}`).querySelector('.progress').classList.remove('active');
+        //                     $(`.file--${file}`).querySelector('.done').classList.add('anim');
+        //                 }, load);
+        //             });
+        //         }
+
+        //         // trigger input
+        //         $('#triggerFile1').addEventListener('click', (evt) => {
+        //             evt.preventDefault();
+        //             $('input[type=file]').click();
+        //         });
+
+        //         $('#triggerFile2').addEventListener('click', (evt) => {
+        //             evt.preventDefault();
+        //             $('input[type=file]').click();
+        //         });
+
+        //         $('#triggerFile3').addEventListener('click', (evt) => {
+        //             evt.preventDefault();
+        //             $('input[type=file]').click();
+        //         });
+
+        //         // drop events
+        //         $('#drop').ondragleave = (evt) => {
+        //             $('#drop').classList.remove('active');
+        //             evt.preventDefault();
+        //         };
+        //         $('#drop').ondragover = $('#drop').ondragenter = (evt) => {
+        //             $('#drop').classList.add('active');
+        //             evt.preventDefault();
+        //         };
+        //         $('#drop').ondrop = (evt) => {
+        //             $('input[type=file]').files = evt.dataTransfer.files;
+        //             $('footer').classList.add('hasFiles');
+        //             $('#drop').classList.remove('active');
+        //             evt.preventDefault();
+        //         };
+
+        //         //upload more
+        //         $('.importar').addEventListener('click', () => {
+        //             $('.list-files').innerHTML = '';
+        //             $('footer').classList.remove('hasFiles');
+        //             $('.importar').classList.remove('active');
+        //             setTimeout(() => {
+        //                 $('#drop').classList.remove('hidden');
+        //             }, 500);
+        //         });
+
+        //         // input change
+        //         $('input[type=file]').addEventListener('change', handleFileSelect);
+        //     })();
+        $(document).ready(function () {
+
+            window.setTimeout(function () {
+                $(".alert").fadeTo(1000, 0).slideUp(1000, function () {
+                    $(this).remove();
+                });
+            }, 5000);
+
+        });
+        var modal = document.getElementById("myModal");
+
+        // Get the button that opens the modal
+        var btn = document.getElementById("myBtn");
+
+        // Get the <span> element that closes the modal
+        var span = document.getElementsByClassName("close")[0];
+
+        // When the user clicks the button, open the modal 
+        btn.onclick = function () {
+            modal.style.display = "block";
+        }
+
+        // When the user clicks on <span> (x), close the modal
+        span.onclick = function () {
+            modal.style.display = "none";
+        }
+
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+</body>

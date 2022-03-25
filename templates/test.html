@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+
+  <title>HR Automation</title>
+
+  <!-- Bootstrap core CSS -->
+  <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+
+
+  <!-- Additional CSS Files -->
+  <link href="{{ url_for('static', filename='assets/css/fontawesome.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/css/templatemo-eduwell-style.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/css/owl.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/css/lightbox.css') }}" rel="stylesheet">
+  <!-- <link rel="stylesheet" href="assets/css/fontawesome.css">
+    <link rel="stylesheet" href="assets/css/templatemo-eduwell-style.css">
+    <link rel="stylesheet" href="assets/css/owl.css">
+    <link rel="stylesheet" href="assets/css/lightbox.css"> -->
+  <!--
+
+TemplateMo 573 EduWell
+
+https://templatemo.com/tm-573-eduwell
+
+-->
+</head>
+
+<body>
+
+
+  <!-- ***** Header Area Start ***** -->
+  <header class="header-area header-sticky">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <nav class="main-nav">
+            <!-- ***** Logo Start ***** -->
+            <a href="/test" class="logo">
+              <!-- <img src="{{ url_for('static', filename='assets/images/templatemo-eduwell.png') }}"
+                alt="EduWell Template"> -->
+              <div style="display: inline-flex;margin-top: 10%;">
+                <img src="https://www.tcs.com/content/dam/tcs/images/discover-tcs/brand/png/tcs-color.png"
+                  alt="TCS Logo" style="max-width:120px;max-height:120px;width:auto;height:auto;">
+                <h3 style="font-weight: 900; color: black; font-size: x-small; width: min-content;">Interview Feedback
+                  Consolidator</h3>
+              </div>
+            </a>
+            <!-- ***** Logo End ***** -->
+            <!-- ***** Menu Start ***** -->
+            <ul class="nav">
+              <li class="scroll-to-section"><a href="{{ url_for(request.endpoint, _anchor='top') }}"
+                  class="active">Home</a></li>
+              <li class="scroll-to-section"><a href="{{ url_for(request.endpoint, _anchor='tool') }}">Uploads</a></li>
+              <li class="scroll-to-section"><a href="{{ url_for(request.endpoint, _anchor='courses') }}">Information</a>
+              </li>
+              <!-- <li class="has-sub">
+                <a href="javascript:void(0)">Pages</a>
+                <ul class="sub-menu">
+                  <li><a href="about-us.html">About Us</a></li>
+                  <li><a href="our-services.html">Our Services</a></li>
+                  <li><a href="contact-us.html">Contact Us</a></li>
+                </ul>
+              </li> -->
+              <!-- <li class="scroll-to-section"><a
+                  href="{{ url_for(request.endpoint, _anchor='testimonials') }}">Testimonials</a></li> -->
+              <li class="scroll-to-section"><a href="{{ url_for(request.endpoint, _anchor='contact-section') }}">Contact
+                  Us</a></li>
+            </ul>
+            <a class='menu-trigger'>
+              <span>Menu</span>
+            </a>
+            <!-- ***** Menu End ***** -->
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- ***** Header Area End ***** -->
+
+  <!-- ***** Main Banner Area Start ***** -->
+  <section class="main-banner" id="top">
+    <div class="container">
+      <div class="row">
+        <img src="{{ url_for('static', filename='assets/images/tcs-color_crop.png') }}"
+          style="position: absolute; width: auto; opacity: 10%; height: auto;">
+        <div class="col-lg-6 align-self-center">
+          <div class="header-text">
+            <h6>Welcome</h6>
+            <h2>Tool to ease <em>Hiring!</em></h2>
+            <div class="main-button-gradient">
+              <div class="scroll-to-section"><a href="{{ url_for(request.endpoint, _anchor='tool') }}">Use Now!</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="right-image">
+            <img src="{{ url_for('static', filename='assets/images/banner-right-image.png') }}" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ***** Main Banner Area End ***** -->
+
+  <!-- <section class="services" id="services">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="section-heading">
+            <h6>Our Services</h6>
+            <h4>Provided <em>Services</em></h4>
+          </div>
+        </div>
+        <div class="col-lg-12">
+          <div class="owl-service-item owl-carousel">
+            <div class="item">
+              <div class="service-item">
+                <div class="icon">
+                  <img src="{{ url_for('static', filename='assets/images/service-icon-01.png') }}" alt="">
+                </div>
+                <h4>Useful Tricks</h4>
+                <p>EduWell is the professional HTML5 template for your school or university websites.</p>
+              </div>
+            </div>
+            <div class="item">
+              <div class="service-item">
+                <div class="icon">
+                  <img src="{{ url_for('static', filename='assets/images/service-icon-02.png') }}" alt="">
+                </div>
+                <h4>Creative Ideas</h4>
+                <p>You can download and use this EduWell Template for your teaching and learning stuffs.</p>
+              </div>
+            </div>
+            <div class="item">
+              <div class="service-item">
+                <div class="icon">
+                  <img src="{{ url_for('static', filename='assets/images/service-icon-03.png') }}" alt="">
+                </div>
+                <h4>Ready Target</h4>
+                <p>Please tell your friends about the best CSS template website that is TemplateMo.</p>
+              </div>
+            </div>
+            <div class="item">
+              <div class="service-item">
+                <div class="icon">
+                  <img src="{{ url_for('static', filename='assets/images/service-icon-04.png') }}" alt="">
+                </div>
+                <h4>Technology</h4>
+                <p>Aenean bibendum consectetur ex eu porttitor. Pellentesque id ultrices metus.</p>
+              </div>
+            </div>
+            <div class="item">
+              <div class="service-item">
+                <div class="icon">
+                  <img src="{{ url_for('static', filename='assets/images/service-icon-01.png') }}" alt="">
+                </div>
+                <h4>Useful Tricks</h4>
+                <p>In non nisi eget magna efficitur ultricies non quis sapien. Pellentesque tellus.</p>
+              </div>
+            </div>
+            <div class="item">
+              <div class="service-item">
+                <div class="icon">
+                  <img src="{{ url_for('static', filename='assets/images/service-icon-02.png') }}" alt="">
+                </div>
+                <h4>Creative Ideas</h4>
+                <p>Aenean bibendum consectetur ex eu porttitor. Pellentesque id ultrices metus.</p>
+              </div>
+            </div>
+            <div class="item">
+              <div class="service-item">
+                <div class="icon">
+                  <img src="{{ url_for('static', filename='assets/images/service-icon-03.png') }}" alt="">
+                </div>
+                <h4>Ready Target</h4>
+                <p>In non nisi eget magna efficitur ultricies non quis sapien. Pellentesque tellus.</p>
+              </div>
+            </div>
+            <div class="item">
+              <div class="service-item">
+                <div class="icon">
+                  <img src="{{ url_for('static', filename='assets/images/service-icon-04.png') }}" alt="">
+                </div>
+                <h4>Technology</h4>
+                <p>Aenean bibendum consectetur ex eu porttitor. Pellentesque id ultrices metus.</p>
+              </div>
+            </div>
+            <div class="item">
+              <div class="service-item">
+                <div class="icon">
+                  <img src="{{ url_for('static', filename='assets/images/service-icon-01.png') }}" alt="">
+                </div>
+                <h4>Useful Tricks</h4>
+                <p>In non nisi eget magna efficitur ultricies non quis sapien. Pellentesque tellus.</p>
+              </div>
+            </div>
+            <div class="item">
+              <div class="service-item">
+                <div class="icon">
+                  <img src="{{ url_for('static', filename='assets/images/service-icon-02.png') }}" alt="">
+                </div>
+                <h4>Creative Ideas</h4>
+                <p>Aenean bibendum consectetur ex eu porttitor. Pellentesque id ultrices metus.</p>
+              </div>
+            </div>
+            <div class="item">
+              <div class="service-item">
+                <div class="icon">
+                  <img src="{{ url_for('static', filename='assets/images/service-icon-03.png') }}" alt="">
+                </div>
+                <h4>Ready Target</h4>
+                <p>In non nisi eget magna efficitur ultricies non quis sapien. Pellentesque tellus.</p>
+              </div>
+            </div>
+            <div class="item">
+              <div class="service-item">
+                <div class="icon">
+                  <img src="{{ url_for('static', filename='assets/images/service-icon-04.png') }}" alt="">
+                </div>
+                <h4>Technology</h4>
+                <p>Praesent accumsan condimentum arcu, id porttitor est semper nec. Nunc diam lorem.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <section class="our-courses" id="courses">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 offset-lg-3">
+          <div class="section-heading">
+            <h6>Information</h6>
+            <h4>Steps to use the <em>Tool</em></h4>
+            <p>Below are the steps provided which will facilitate the non redundant and proper management of candidates.
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-12">
+          <div class="naccs">
+            <div class="tabs">
+              <div class="row">
+                <div class="col-lg-3">
+                  <div class="menu">
+                    <div class="active gradient-border"><span>Step 1 - Input Consolidation</span></div>
+                    <!-- <div class="gradient-border"><span>Step 2 - Due Diligence</span></div> -->
+                    <div class="gradient-border"><span>Step 2 - Feedback Consolidation</span></div>
+                  </div>
+                </div>
+                <div class="col-lg-9">
+                  <ul class="nacc">
+                    <li class="active">
+                      <div>
+                        <div class="left-image">
+                          <img src="{{ url_for('static', filename='assets/images/consolidate.png') }}" alt=""
+                            style="width: 300px; height: 363px;">
+                          <!-- <div class="price"><h6>$128</h6></div> -->
+                        </div>
+                        <div class="right-content">
+                          <h4>Input Consolidation</h4>
+                          <p>Upload all the excel sheets received from the Vendors via email.<br><br>You can upload
+                            multiple excel sheets at a time. Once all the files are uploaded you will be get a excel
+                            file with additional column of "Ready for Interview".</p>
+                          <!-- <span>36 Hours</span>
+                          <span>4 Weeks</span>
+                          <span class="last-span">3 Certificates</span> -->
+                          <!-- <div class="text-button">
+                            <a href="contact-us.html">Subscribe Course</a>
+                          </div> -->
+                        </div>
+                      </div>
+                    </li>
+                    <!-- <li>
+                      <div>
+                        <div class="left-image">
+                          <img src="{{ url_for('static', filename='assets/images/due-diligence.jpg') }}" alt=""
+                            style="width: 300px; height: 363px;"> -->
+                    <!-- <div class="price"><h6>$156</h6></div> -->
+                    <!-- </div>
+                        <div class="right-content">
+                          <h4>Due Diligence</h4>
+                          <p>
+                            Once "Ready For Interview?" column is filled up, upload the excel sheet into this step.
+                            <br><br>On upload data's with positive response for "Ready For Interview?" will be filtered
+                            and a new excel sheet will be downloaded containing additional columns "Selected?" and
+                            "Detailed Interview Feedback".
+                          </p> -->
+                    <!-- <span>48 Hours</span>
+                          <span>6 Weeks</span>
+                          <span class="last-span">1 Certificate</span>
+                          <div class="text-button">
+                            <a href="contact-us.html">Subscribe Course</a>
+                          </div> -->
+                    <!-- </div>
+                      </div>
+                    </li> -->
+                    <li>
+                      <div>
+                        <div class="left-image">
+                          <img src="{{ url_for('static', filename='assets/images/feedback.png') }}" alt=""
+                            style="width: 300px; height: 363px;filter: sepia(40%) saturate(800%) brightness(100%) hue-rotate(300deg);">
+                          <!-- <div class="price"><h6>$184</h6></div> -->
+                        </div>
+                        <div class="right-content">
+                          <h4>Feedback Consolidation</h4>
+                          <p>You can upload single or multiple excel sheets after filling the "Selected" and "Detailed
+                            Interview Feedback" columns from last step.<br><br>This step will update the record for
+                            candidates in central repository as well as looks for conflict in candidates
+                            selections.<br>AI Driven Suggestions will be present on the output excel sheet downloaded
+                            after this step.</p>
+                          <!-- <span>28 Hours</span>
+                          <span>4 Weeks</span>
+                          <span class="last-span">1 Certificate</span>
+                          <div class="text-button">
+                            <a href="contact-us.html">Subscribe Course</a>
+                          </div> -->
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="simple-cta">
+    <div class="container" id="tool">
+      {% if scroll %}
+      <script>
+        // document.getElementById('{{ scroll }}').scrollIntoView();
+        // or
+        document.location.hash = '#' + '{{ scroll }}';
+      </script>
+      {% endif %}
+      <div class="row" style="justify-content: center;">
+        <div class="col-lg-4" style="width: 40%;">
+          <form id="upload" method="post" action="{{ url_for('upload_file1') }}" enctype="multipart/form-data">
+            <div class="row">
+              <div class="col-lg-12">
+                <div class="section-heading">
+                  <h6>Step 1</h6>
+                  <h4>Input <em>Consolidation</em></h4>
+                  <p>Upload single or multiple in excel file format collected from emails.</p>
+                </div>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <input type="file" name="files[]" multiple="true" autocomplete="off" required accept=".xls,.xlsx" />
+                </fieldset>
+              </div>
+              <div class="col-lg-12 btncontainer">
+                <fieldset class="btn-holder">
+                  {% if d==0 %}
+                  <a class="button" href="/download?q={{ 0 }}">Download</a>
+                  <!-- <button type="button" id="form-submit" class="main-gradient-button"
+                    href="/download?q={{ 0 }}">Download</button> -->
+                  {% endif %}
+                  <button type="submit" id="form-submit" class="main-gradient-button ms-2">Upload</button>
+                </fieldset>
+              </div>
+            </div>
+          </form>
+        </div>
+        <!-- <div class="col-lg-4">
+          <form id="upload" id="upload" method="post" action="{{ url_for('upload_file1') }}"
+            enctype="multipart/form-data">
+            <div class="row">
+              <div class="col-lg-12">
+                <div class="section-heading">
+                  <h6>Step 2</h6>
+                  <h4>Due <em>Diligence</em></h4>
+                  <p>Upload single or multiple in excel file format by updating the <strong>Ready for
+                      Interview?</strong> column from last step.</p>
+                </div>
+              </div>
+              <div>
+                <div class="col-lg-12">
+                  <fieldset>
+                    <input type="file" name="files[]" multiple="true" autocomplete="off" required accept=".xls,.xlsx" />
+                  </fieldset>
+                </div>
+                <div class="col-lg-12">
+                  <fieldset>
+                    <button type="submit" id="form-submit" class="main-gradient-button">Upload</button>
+                    {% if d==1 %}
+                    <button type="submit" id="form-submit" class="main-gradient-button ms-2">Download</button>
+                    {% endif %}
+                  </fieldset>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div> -->
+        <div class="col-lg-4" style="width: 40%;">
+          <form id="upload" method="post" action="{{ url_for('upload_file3') }}" enctype="multipart/form-data">
+            <div class="row">
+              <div class="col-lg-12">
+                <div class="section-heading">
+                  <h6>Step 2</h6>
+                  <h4>Feedback <em>Consolidation</em></h4>
+                  <p>Upload single or multiple in excel file format by updating the
+                    <strong>Selected?</strong> and <strong>Detailed Interview Feedback</strong>
+                    column from last step.
+                  </p>
+                </div>
+              </div>
+              <div>
+                <div class="col-lg-12">
+                  <fieldset>
+                    <input type="file" name="files[]" multiple="true" autocomplete="off" required accept=".xls,.xlsx" />
+                    <div class="ChkBox">
+                      <input type="checkbox" name="checked" id="checkbox">
+                      <label style="font-size: 14px;" for="checkbox">Include not selected candidates?</label>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="col-lg-12 btncontainer">
+                  <fieldset class="btn-holder">
+                    {% if d==2 %}
+                    <a class="button" href="/download?q={{ 1 }}">Download</a>
+                    {% endif %}
+                    <button type="submit" id="form-submit" class="main-gradient-button">Upload</button>
+                  </fieldset>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <!-- <div class="row">
+        <div class="col-lg-5 offset-lg-1">
+          <div class="left-image">
+            <img src="{{ url_for('static', filename='assets/images/cta-left-image.png') }}" alt="">
+          </div>
+        </div>
+        <div class="col-lg-5 align-self-center">
+          <h6>Get the sale right now!</h6>
+          <h4>Up to 50% OFF For 1+ courses</h4>
+          <p>Kogi VHS freegan bicycle rights try-hard green juice probably haven't heard of them cliche la croix af
+            chillwave.</p>
+          <div class="white-button">
+            <a href="contact-us.html">View Courses</a>
+          </div>
+        </div>
+      </div> -->
+    </div>
+  </section>
+
+  <!-- <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="section-heading">
+            <h6>Testimonials</h6>
+            <h4>What They <em>Think</em></h4>
+          </div>
+        </div>
+        <div class="col-lg-12">
+          <div class="owl-testimonials owl-carousel" style="position: relative; z-index: 5;">
+            <div class="item">
+              <p>“just think about TemplateMo if you need free CSS templates for your website”</p>
+              <h4>Catherine Walk</h4>
+              <span>CEO &amp; Founder</span>
+              <img src="{{ url_for('static', filename='assets/images/quote.png') }}" alt="">
+            </div>
+            <div class="item">
+              <p>“think about our website first when you need free HTML templates for your website”</p>
+              <h4>David Martin</h4>
+              <span>CTO of Tech Company</span>
+              <img src="{{ url_for('static', filename='assets/images/quote.png') }}" alt="">
+            </div>
+            <div class="item">
+              <p>“just think about our website wherever you need free templates for your website”</p>
+              <h4>Sophia Whity</h4>
+              <span>CEO and Co-Founder</span>
+              <img src="{{ url_for('static', filename='assets/images/quote.png') }}" alt="">
+            </div>
+            <div class="item">
+              <p>“Praesent accumsan condimentum arcu, id porttitor est semper nec. Nunc diam lorem.”</p>
+              <h4>Helen Shiny</h4>
+              <span>Tech Officer</span>
+              <img src="{{ url_for('static', filename='assets/images/quote.png') }}" alt="">
+            </div>
+            <div class="item">
+              <p>“Praesent accumsan condimentum arcu, id porttitor est semper nec. Nunc diam lorem.”</p>
+              <h4>George Soft</h4>
+              <span>Gadget Reviewer</span>
+              <img src="{{ url_for('static', filename='assets/images/quote.png') }}" alt="">
+            </div>
+            <div class="item">
+              <p>“Praesent accumsan condimentum arcu, id porttitor est semper nec. Nunc diam lorem.”</p>
+              <h4>Andrew Hall</h4>
+              <span>Marketing Manager</span>
+              <img src="{{ url_for('static', filename='assets/images/quote.png') }}" alt="">
+            </div>
+            <div class="item">
+              <p>“Praesent accumsan condimentum arcu, id porttitor est semper nec. Nunc diam lorem.”</p>
+              <h4>Maxi Power</h4>
+              <span>Fashion Designer</span>
+              <img src="{{ url_for('static', filename='assets/images/quote.png') }}" alt="">
+            </div>
+            <div class="item">
+              <p>“Praesent accumsan condimentum arcu, id porttitor est semper nec. Nunc diam lorem.”</p>
+              <h4>Olivia Too</h4>
+              <span>Creative Designer</span>
+              <img src="{{ url_for('static', filename='assets/images/quote.png') }}" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <section class="contact-us" id="contact-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <div id="map">
+            <img src="{{ url_for('static', filename='assets/images/contact-us.jpg') }}" width="100%" height="420px"
+              style="border:0; border-radius: 15px; position: relative; z-index: 2;" />
+            <div class="row">
+              <div class="col-lg-4 offset-lg-1">
+                <div class="contact-info">
+                  <div class="icon">
+                    <i class="fa fa-phone"></i>
+                  </div>
+                  <h4>Phone</h4>
+                  <span>1800-123-1234</span>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="contact-info">
+                  <div class="icon">
+                    <i class="fa fa-at"></i>
+                  </div>
+                  <h4>Email</h4>
+                  <span>admin@tcs.com</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <form id="contact" action="" method="post">
+            <div class="row">
+              <div class="col-lg-12">
+                <div class="section-heading">
+                  <h6>Contact us</h6>
+                  <h4>Need <em>Help</em></h4>
+                  <p>IF you need a technical assistant please write in details describing your issue.</p>
+                </div>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <input type="name" name="name" id="name" placeholder="Full Name" autocomplete="on" required>
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <input type="text" name="email" id="email" pattern="[^ @]*@[^ @]*" placeholder="Your Email"
+                    required="">
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <textarea name="message" id="message" placeholder="Your Message"></textarea>
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <button type="submit" id="form-submit" class="main-gradient-button">Send Message</button>
+                </fieldset>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="col-lg-12">
+          <ul class="social-icons">
+            <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+            <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+            <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
+            <li><a href="#"><i class="fa fa-rss"></i></a></li>
+          </ul>
+        </div>
+        <div class="col-lg-12">
+          <p class="copyright">Copyright © 2022 Tata Consultancy Services, Pvt. Ltd. All Rights Reserved.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <!-- Bootstrap core JavaScript -->
+  <script src="{{ url_for('static', filename='vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.min.js') }}"></script>
+
+  <script src="{{ url_for('static', filename='assets/js/isotope.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/owl-carousel.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/lightbox.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/tabs.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/video.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/slick-slider.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/custom.js') }}"></script>
+  <script>
+    //according to loftblog tut
+    $('.nav li:first').addClass('active');
+
+    var showSection = function showSection(section, isAnimate) {
+      var
+        direction = section.replace(/#/, ''),
+        reqSection = $('.section').filter('[data-section="' + direction + '"]'),
+        reqSectionPos = reqSection.offset().top - 0;
+
+      if (isAnimate) {
+        $('body, html').animate({
+          scrollTop: reqSectionPos
+        },
+          800);
+      } else {
+        $('body, html').scrollTop(reqSectionPos);
+      }
+
+    };
+
+    var checkSection = function checkSection() {
+      $('.section').each(function () {
+        var
+          $this = $(this),
+          topEdge = $this.offset().top - 80,
+          bottomEdge = topEdge + $this.height(),
+          wScroll = $(window).scrollTop();
+        if (topEdge < wScroll && bottomEdge > wScroll) {
+          var
+            currentId = $this.data('section'),
+            reqLink = $('a').filter('[href*=\\#' + currentId + ']');
+          reqLink.closest('li').addClass('active').
+            siblings().removeClass('active');
+        }
+      });
+    };
+
+    $('.main-menu, .responsive-menu, .scroll-to-section').on('click', 'a', function (e) {
+      e.preventDefault();
+      showSection($(this).attr('href'), true);
+    });
+
+    $(window).scroll(function () {
+      checkSection();
+    });
+  </script>
+</body>
+
+</html>

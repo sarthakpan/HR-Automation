@@ -2,13 +2,17 @@ from cmath import nan
 from datetime import datetime
 import io
 import os
+import random
 import re
+from time import sleep
 from tokenize import String
+import json
 
 import pandas as pd
 import pymongo
 from flask import (Flask, Response, flash, redirect, render_template, request,
                    send_file, send_from_directory, url_for)
+from scipy import rand
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 buffer = io.BytesIO()
@@ -343,6 +347,9 @@ def excel_processing_step3(files, checked):
 
     result['Suggestion'] = result['Detailed Interview Feedback'].apply(
         sentiment_scores)
+    result.drop(result[result['Ready For Interview?'] == 'No'].index,
+                inplace=True)
+    result.drop(result[result['Selected?'] == 'No'].index, inplace=True)
     if checked == False:
         result = result[result['Selected?'].str.match('Yes',
                                                       case=False,
@@ -467,6 +474,22 @@ def upload_file3():
             q=2)
     if request.method == 'GET':
         return render_template('test.html')
+
+@app.route('/api', methods=['GET'])
+def api():
+    if request.headers.get('accept') == 'text/event-stream':
+
+        def randGen():
+            while 1:
+                value = str(random.randint(0, 50))
+                yield "data: "+value+"\n\n"
+                if value == 10:
+                    break
+                sleep(1)
+
+        return Response(randGen(), content_type='text/event-stream')
+    return redirect(url_for('upload_form'))
+
 
 
 if __name__ == "__main__":

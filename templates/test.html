@@ -34,7 +34,18 @@ https://templatemo.com/tm-573-eduwell
 </head>
 
 <body>
-
+  <script>
+    if (!!window.EventSource) {
+      var source = new EventSource('/api');
+      source.onmessage = function (e) {
+        var m = $("#messages");
+        // console.log(e.data);
+        m.html(e.data);
+        if(m.text() == "10")
+          source.close();
+      }
+    }
+  </script>
 
   <!-- ***** Header Area Start ***** -->
   <header class="header-area header-sticky">
@@ -55,7 +66,12 @@ https://templatemo.com/tm-573-eduwell
             </a>
             <!-- ***** Logo End ***** -->
             <!-- ***** Menu Start ***** -->
+            <!-- <iframe frameborder="0" noresize="noresize" style='background: transparent; width: 100%; height:100%;'
+              src="{{ url_for('api')}}"></iframe> -->
             <ul class="nav">
+              <li>
+                <div id="messages">nothing received yet</div>
+              </li>
               <li class="scroll-to-section"><a href="{{ url_for(request.endpoint, _anchor='top') }}"
                   class="active">Home</a></li>
               <li class="scroll-to-section"><a href="{{ url_for(request.endpoint, _anchor='tool') }}">Uploads</a></li>
@@ -663,7 +679,12 @@ https://templatemo.com/tm-573-eduwell
     $(window).scroll(function () {
       checkSection();
     });
+
+    // document.getElementById('insertHere').innerHTML = $("body > span:last-child").textContent;
+
   </script>
+  <!-- <script src="http://code.jquery.com/jquery-latest.js"></script> -->
+
 </body>
 
 </html>
